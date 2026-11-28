@@ -1,4 +1,3 @@
-
 /* =========================================
    ASBORGUAM - SITE INSTITUCIONAL
    Memória, História e Cultura
@@ -18,7 +17,6 @@
     --borda: #e5e5e5;
 
     --largura-container: 1150px;
-    --altura-cabecalho: 155px;
 }
 
 * {
@@ -29,7 +27,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 210px;
+    scroll-padding-top: 70px;
 }
 
 body {
@@ -42,6 +40,7 @@ body {
 img {
     display: block;
     max-width: 100%;
+    height: auto;
 }
 
 .container {
@@ -54,9 +53,7 @@ img {
 /* 2. CABEÇALHO INSTITUCIONAL */
 
 .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1001;
+    position: static;
     background-color: var(--branco);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
@@ -67,7 +64,7 @@ img {
 }
 
 .header-content {
-    min-height: var(--altura-cabecalho);
+    min-height: 155px;
     display: grid;
     grid-template-columns: 130px 1fr 130px;
     align-items: center;
@@ -103,6 +100,7 @@ img {
     font-size: 1.15rem;
     line-height: 1.4;
     margin-bottom: 4px;
+    text-transform: uppercase;
 }
 
 .header-acronym {
@@ -132,7 +130,7 @@ img {
 .navigation-bar {
     background-color: var(--verde-escuro);
     position: sticky;
-    top: var(--altura-cabecalho);
+    top: 0;
     z-index: 1000;
 }
 
@@ -145,9 +143,9 @@ nav ul {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 23px;
+    gap: 18px;
     list-style: none;
-    padding: 15px 0;
+    padding: 8px 0;
 }
 
 nav a {
@@ -155,17 +153,21 @@ nav a {
     text-decoration: none;
     font-size: 0.88rem;
     font-weight: 600;
-    padding-bottom: 5px;
+    display: inline-block;
+    padding: 8px 4px 6px;
+    border-bottom: 2px solid transparent;
     transition: color 0.3s ease;
 }
 
 nav a:hover,
-nav a.active {
+nav a.active,
+nav a[aria-current="page"] {
     color: var(--amarelo);
 }
 
-nav a.active {
-    border-bottom: 2px solid var(--amarelo);
+nav a.active,
+nav a[aria-current="page"] {
+    border-bottom-color: var(--amarelo);
 }
 
 
@@ -180,7 +182,7 @@ nav a.active {
     color: var(--branco);
 
     background-color: var(--verde-escuro);
-    background-image: url("../images/historia/fundacao-01.jpg");
+    background-image: url("../assets/images/historia/fundacao-01.jpg");
     background-position: center 45%;
     background-size: cover;
 }
@@ -233,7 +235,7 @@ nav a.active {
     border-radius: 5px;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .btn:hover {
@@ -302,7 +304,7 @@ nav a.active {
     font-size: 1.05rem;
 }
 
-.section p {
+:where(.section) p {
     color: var(--texto-claro);
     font-size: 1.02rem;
 }
@@ -402,7 +404,7 @@ nav a.active {
 
 .content-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
     margin-top: 35px;
 }
@@ -445,7 +447,7 @@ nav a.active {
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 25px;
 }
 
@@ -465,8 +467,16 @@ nav a.active {
 
 .gallery-item img {
     width: 100%;
-    height: 245px;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+}
+
+/* Recortes de jornal e documentos: mostrar inteiros, sem cortar */
+.gallery-item--documento img {
+    aspect-ratio: auto;
+    max-height: 520px;
+    object-fit: contain;
+    background-color: var(--fundo);
 }
 
 .gallery-item figcaption {
@@ -487,7 +497,7 @@ nav a.active {
 
 .gallery-observation {
     margin-top: 25px;
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
     text-align: center;
 }
 
@@ -509,7 +519,7 @@ footer p {
 
 /* 12. TABLETS */
 
-@media (max-width: 1000px) and (min-width: 551px) {
+@media (max-width: 1000px) {
 
     .header-content {
         grid-template-columns: 90px 1fr 90px;
@@ -543,13 +553,6 @@ footer p {
         grid-template-columns: 1fr 170px;
     }
 
-    .content-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 
@@ -584,7 +587,7 @@ footer p {
     }
 
     .header-info p {
-        font-size: 0.78rem;
+        font-size: 0.85rem;
     }
 
     .header-info .header-motto {
@@ -684,17 +687,11 @@ footer p {
     }
 
     .content-grid {
-        grid-template-columns: 1fr;
         gap: 18px;
     }
 
     .gallery-grid {
-        grid-template-columns: 1fr;
         gap: 20px;
-    }
-
-    .gallery-item img {
-        height: 250px;
     }
 
     .gallery-subtitle {
@@ -719,5 +716,263 @@ footer p {
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* 15. TÍTULOS DE GRUPO (h4) */
+
+h4 {
+    color: var(--verde-escuro);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.content-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+
+/* 16. HISTÓRIA: RAÍZES E REGISTRO FOTOGRÁFICO */
+
+.history-roots {
+    margin-top: 60px;
+}
+
+.history-roots-text {
+    max-width: 70ch;
+    margin: 0 auto;
+}
+
+.history-roots-text .section-label {
+    text-align: left;
+}
+
+.history-roots-text h3,
+.history-roots-gallery h3 {
+    color: var(--verde-escuro);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.history-roots-text p {
+    margin-bottom: 16px;
+}
+
+.history-roots-note {
+    max-width: 70ch;
+    margin: 30px auto 0;
+    padding: 22px 26px;
+    background-color: #f4f0df;
+    border-left: 4px solid var(--amarelo);
+    border-radius: 5px;
+}
+
+.history-roots-note strong {
+    display: block;
+    color: var(--verde-escuro);
+    margin-bottom: 6px;
+}
+
+.history-roots-gallery {
+    margin-top: 65px;
+}
+
+.history-roots-gallery .section-label {
+    text-align: left;
+}
+
+.history-roots-gallery > p {
+    max-width: 70ch;
+    margin: 0 auto 16px;
+}
+
+.history-roots-gallery .gallery-grid {
+    margin-top: 30px;
+}
+
+.history-construction-text {
+    max-width: 70ch;
+    margin: 65px auto 0;
+}
+
+.history-construction-text p:last-of-type {
+    margin-bottom: 0;
+}
+
+
+/* 17. BLOCOS DE GALERIA (ATUAÇÃO, CULTURA, RÁDIO) */
+
+.history-gallery-section {
+    margin-top: 55px;
+}
+
+.history-gallery-section > p {
+    max-width: 80ch;
+    margin: 0 auto 16px;
+}
+
+.history-gallery-section > .gallery-subtitle {
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--borda);
+}
+
+.history-gallery-group {
+    margin-top: 35px;
+}
+
+.history-gallery-group > p {
+    max-width: 80ch;
+    margin-bottom: 16px;
+}
+
+.history-gallery-group .gallery-grid {
+    margin-top: 22px;
+}
+
+.history-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.history-photo {
+    overflow: hidden;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.history-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.history-photo figcaption {
+    padding: 16px 18px;
+    color: var(--texto-claro);
+    font-size: 0.92rem;
+}
+
+
+/* 18. PERSONAGENS */
+
+.person-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 35px;
+}
+
+.person-card {
+    overflow: hidden;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.person-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.person-card-body {
+    padding: 24px 26px 28px;
+}
+
+.person-card-body h3 {
+    color: var(--verde-escuro);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+
+/* 19. ÍNDICE DA PÁGINA E ACESSIBILIDADE */
+
+.page-index {
+    margin: 0 auto 10px;
+    max-width: 900px;
+}
+
+.page-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+}
+
+.page-index a {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    color: var(--verde-escuro);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.page-index a:hover {
+    background-color: var(--verde-escuro);
+    border-color: var(--verde-escuro);
+    color: var(--branco);
+}
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 10px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background-color: var(--amarelo);
+    color: var(--verde-escuro);
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 3px;
+}
+
+.section :focus-visible {
+    outline-color: var(--verde);
+}
+
+nav a:focus-visible {
+    outline-color: var(--amarelo);
+}
+
+@media (max-width: 550px) {
+    /* Sem isto, o menu centralizado perde o primeiro item (fica fora da rolagem) */
+    .navigation-bar .container {
+        justify-content: flex-start;
+    }
+
+    .history-roots-text h3,
+    .history-roots-gallery h3 {
+        font-size: 1.25rem;
+    }
+
+    .history-gallery-section {
+        margin-top: 40px;
+    }
+
+    .person-card-body {
+        padding: 20px;
     }
 }
