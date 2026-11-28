@@ -1,0 +1,723 @@
+
+/* =========================================
+   ASBORGUAM - SITE INSTITUCIONAL
+   Memória, História e Cultura
+========================================= */
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+:root {
+    --verde: #176b45;
+    --verde-escuro: #104b32;
+    --vermelho: #c62828;
+    --amarelo: #f2c94c;
+    --fundo: #f7f8f6;
+    --branco: #ffffff;
+    --texto: #333333;
+    --texto-claro: #666666;
+    --borda: #e5e5e5;
+
+    --largura-container: 1150px;
+    --altura-cabecalho: 155px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 210px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--largura-container);
+    margin: 0 auto;
+}
+
+
+/* 2. CABEÇALHO INSTITUCIONAL */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    background-color: var(--branco);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header-institutional {
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.header-content {
+    min-height: var(--altura-cabecalho);
+    display: grid;
+    grid-template-columns: 130px 1fr 130px;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 0;
+}
+
+.header-logo,
+.header-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-logo img {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+}
+
+.header-symbol img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.header-info {
+    text-align: center;
+}
+
+.header-info h1 {
+    color: var(--verde-escuro);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.header-acronym {
+    color: var(--verde);
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.header-info p {
+    color: var(--texto-claro);
+    font-size: 0.9rem;
+    margin: 3px 0;
+}
+
+.header-info .header-motto {
+    color: var(--verde-escuro);
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* 3. MENU DE NAVEGAÇÃO */
+
+.navigation-bar {
+    background-color: var(--verde-escuro);
+    position: sticky;
+    top: var(--altura-cabecalho);
+    z-index: 1000;
+}
+
+.navigation-bar .container {
+    display: flex;
+    justify-content: center;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 23px;
+    list-style: none;
+    padding: 15px 0;
+}
+
+nav a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--amarelo);
+}
+
+nav a.active {
+    border-bottom: 2px solid var(--amarelo);
+}
+
+
+/* 4. APRESENTAÇÃO PRINCIPAL */
+
+.hero {
+    min-height: 560px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--branco);
+
+    background-color: var(--verde-escuro);
+    background-image: url("../images/historia/fundacao-01.jpg");
+    background-position: center 45%;
+    background-size: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 43, 29, 0.90),
+        rgba(16, 75, 50, 0.70)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    padding: 90px 0;
+}
+
+.hero-eyebrow {
+    color: var(--amarelo);
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    margin-bottom: 32px;
+}
+
+
+/* 5. BOTÕES E LINKS */
+
+.btn {
+    display: inline-block;
+    background-color: var(--amarelo);
+    color: var(--verde-escuro);
+    padding: 13px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--branco);
+    transform: translateY(-2px);
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--verde);
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.text-link:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+
+/* 6. SEÇÕES GERAIS */
+
+.section {
+    padding: 85px 0;
+    background-color: var(--branco);
+}
+
+.section-alt {
+    background-color: var(--fundo);
+}
+
+.section h2 {
+    color: var(--verde-escuro);
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background-color: var(--amarelo);
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+.section-label {
+    display: block;
+    color: var(--verde);
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-intro {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    text-align: center;
+    color: var(--texto-claro);
+    font-size: 1.05rem;
+}
+
+.section p {
+    color: var(--texto-claro);
+    font-size: 1.02rem;
+}
+
+
+/* 7. APRESENTAÇÃO INSTITUCIONAL */
+
+.institutional-intro {
+    text-align: center;
+}
+
+.institutional-intro > .container {
+    max-width: 900px;
+}
+
+.institutional-intro p {
+    margin: 0 auto 18px;
+}
+
+
+/* 8. HISTÓRIA */
+
+.history-highlight {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+    background-color: var(--fundo);
+    border-left: 5px solid var(--verde);
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+.history-text h3,
+.history-construction-text h3 {
+    color: var(--verde-escuro);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.history-text p,
+.history-construction-text p {
+    margin-bottom: 15px;
+}
+
+.history-date {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    border-radius: 8px;
+}
+
+.history-date strong {
+    display: block;
+    font-size: 2.8rem;
+    color: var(--amarelo);
+}
+
+.history-date span {
+    font-size: 0.9rem;
+}
+
+.history-construction {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 65px;
+}
+
+.history-construction-image img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.history-construction-text .section-label {
+    text-align: left;
+}
+
+.history-note {
+    margin-top: 35px;
+    padding: 20px 25px;
+    background-color: #f4f0df;
+    border-left: 4px solid var(--amarelo);
+    border-radius: 5px;
+    color: var(--texto);
+    font-size: 0.92rem;
+}
+
+
+/* 9. CARDS DE CONTEÚDO */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.content-card {
+    padding: 28px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.content-card h3 {
+    color: var(--verde-escuro);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.content-card p {
+    font-size: 0.96rem;
+}
+
+.radio-card {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.radio-card p {
+    margin-bottom: 15px;
+}
+
+
+/* 10. GALERIA HISTÓRICA */
+
+.gallery-subtitle {
+    color: var(--verde-escuro);
+    font-size: 1.35rem;
+    margin: 35px 0 22px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+}
+
+.gallery-item figcaption {
+    padding: 18px;
+}
+
+.gallery-item figcaption strong {
+    display: block;
+    color: var(--verde-escuro);
+    margin-bottom: 7px;
+}
+
+.gallery-item figcaption span {
+    display: block;
+    color: var(--texto-claro);
+    font-size: 0.9rem;
+}
+
+.gallery-observation {
+    margin-top: 25px;
+    font-size: 0.9rem !important;
+    text-align: center;
+}
+
+
+/* 11. RODAPÉ */
+
+footer {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+
+/* 12. TABLETS */
+
+@media (max-width: 1000px) and (min-width: 551px) {
+
+    .header-content {
+        grid-template-columns: 90px 1fr 90px;
+        gap: 12px;
+    }
+
+    .header-logo img,
+    .header-symbol img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .header-info h1 {
+        font-size: 0.95rem;
+    }
+
+    .header-info p {
+        font-size: 0.82rem;
+    }
+
+    nav ul {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 0.82rem;
+    }
+
+    .history-highlight {
+        grid-template-columns: 1fr 170px;
+    }
+
+    .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* 13. CELULARES */
+
+@media (max-width: 550px) {
+
+    .site-header {
+        position: static;
+    }
+
+    .header-content {
+        min-height: auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 15px 0;
+    }
+
+    .header-logo img,
+    .header-symbol img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .header-info {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .header-info h1 {
+        font-size: 0.9rem;
+    }
+
+    .header-info p {
+        font-size: 0.78rem;
+    }
+
+    .header-info .header-motto {
+        font-size: 0.82rem;
+    }
+
+    .navigation-bar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .navigation-bar .container {
+        width: 100%;
+        max-width: none;
+        overflow-x: auto;
+    }
+
+    nav ul {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 13px 18px;
+        white-space: nowrap;
+    }
+
+    nav a {
+        font-size: 0.85rem;
+    }
+
+    html {
+        scroll-padding-top: 65px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .hero-content {
+        padding: 65px 0;
+    }
+
+    .hero h2 {
+        font-size: 2.1rem;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section h2 {
+        font-size: 1.7rem;
+    }
+
+    .section-intro {
+        font-size: 0.98rem;
+    }
+
+    .history-highlight {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 20px;
+    }
+
+    .history-date {
+        max-width: 220px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .history-construction {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 45px;
+    }
+
+    .history-construction-image img {
+        height: 260px;
+    }
+
+    .history-construction-text .section-label {
+        text-align: center;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: 250px;
+    }
+
+    .gallery-subtitle {
+        text-align: center;
+        font-size: 1.2rem;
+    }
+
+    .history-note {
+        padding: 16px;
+    }
+}
+
+
+/* 14. ACESSIBILIDADE E MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
