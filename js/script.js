@@ -21,6 +21,98 @@ if (paginaAtual && barraMenu) {
     barraMenu.scrollTo({ left: Math.max(0, destino), behavior: "instant" });
 }
 
+// Visualizador de fotos (<div data-viewer>), sem troca automática.
+// Sem JavaScript, a lista continua rolável na horizontal.
+document.querySelectorAll("[data-viewer]").forEach((viewer) => {
+    const faixa = viewer.querySelector(".viewer-track");
+    const slides = faixa ? Array.from(faixa.children) : [];
+    if (slides.length < 2) return;
+
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let atual = 0;
+    let quadro = null;
+
+    const controles = document.createElement("div");
+    controles.className = "viewer-controls";
+    controles.innerHTML =
+        '<button type="button" class="viewer-btn" data-dir="-1">' +
+            '<span aria-hidden="true">&larr;</span> Anterior</button>' +
+        '<p class="viewer-count" aria-live="polite"></p>' +
+        '<button type="button" class="viewer-btn" data-dir="1">' +
+            'Próxima <span aria-hidden="true">&rarr;</span></button>';
+
+    const anterior = controles.querySelector('[data-dir="-1"]');
+    const proxima = controles.querySelector('[data-dir="1"]');
+    const contador = controles.querySelector(".viewer-count");
+
+    const miniaturas = document.createElement("ul");
+    miniaturas.className = "viewer-thumbs";
+    const botoesMini = slides.map((slide, i) => {
+        const foto = slide.querySelector("img");
+        const titulo = slide.querySelector("figcaption strong");
+        const item = document.createElement("li");
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.setAttribute("aria-label",
+            "Ir para a foto " + (i + 1) + " de " + slides.length +
+            (titulo ? ": " + titulo.textContent.trim() : ""));
+        const mini = document.createElement("img");
+        mini.src = foto.getAttribute("src");
+        mini.alt = "";
+        mini.loading = "lazy";
+        botao.appendChild(mini);
+        botao.addEventListener("click", () => ir(i));
+        item.appendChild(botao);
+        miniaturas.appendChild(item);
+        return botao;
+    });
+
+    function marcar(i) {
+        atual = i;
+        contador.textContent = "Foto " + (i + 1) + " de " + slides.length;
+        anterior.setAttribute("aria-disabled", String(i === 0));
+        proxima.setAttribute("aria-disabled", String(i === slides.length - 1));
+        botoesMini.forEach((botao, n) => {
+            if (n === i) botao.setAttribute("aria-current", "true");
+            else botao.removeAttribute("aria-current");
+        });
+    }
+
+    function ir(i, instantaneo) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        faixa.scrollTo({
+            left: slides[i].offsetLeft,
+            behavior: instantaneo || reduzMovimento.matches ? "instant" : "smooth"
+        });
+        marcar(i);
+    }
+
+    anterior.addEventListener("click", () => ir(atual - 1));
+    proxima.addEventListener("click", () => ir(atual + 1));
+
+    faixa.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); ir(atual + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); ir(atual - 1); }
+        else if (e.key === "Home") { e.preventDefault(); ir(0); }
+        else if (e.key === "End") { e.preventDefault(); ir(slides.length - 1); }
+    });
+
+    // Acompanha o deslizar com o dedo ou com a barra de rolagem
+    faixa.addEventListener("scroll", () => {
+        cancelAnimationFrame(quadro);
+        quadro = requestAnimationFrame(() => {
+            const i = Math.round(faixa.scrollLeft / slides[0].offsetWidth);
+            if (i !== atual) marcar(i);
+        });
+    }, { passive: true });
+
+    window.addEventListener("resize", () => ir(atual, true));
+
+    faixa.after(controles, miniaturas);
+    viewer.classList.add("viewer--ativo");
+    marcar(0);
+});
+
 // Aviso no console quando uma imagem não carregar (útil durante o desenvolvimento).
 // Role a página inteira uma vez com o console aberto, por causa do loading="lazy".
 document.querySelectorAll("img").forEach((img) => {

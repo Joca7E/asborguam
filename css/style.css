@@ -1,3 +1,4 @@
+
 /* =========================================
    ASBORGUAM - SITE INSTITUCIONAL
    Memória, História e Cultura
@@ -13,7 +14,7 @@
     --fundo: #f7f8f6;
     --branco: #ffffff;
     --texto: #333333;
-    --texto-claro: #666666;
+    --texto-claro: #4d4d4d;
     --borda: #e5e5e5;
 
     --largura-container: 1150px;
@@ -289,7 +290,7 @@ nav a[aria-current="page"] {
     display: block;
     color: var(--verde);
     text-transform: uppercase;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: bold;
     letter-spacing: 2px;
     text-align: center;
@@ -306,7 +307,7 @@ nav a[aria-current="page"] {
 
 :where(.section) p {
     color: var(--texto-claro);
-    font-size: 1.02rem;
+    font-size: 1.1rem;
 }
 
 
@@ -424,7 +425,7 @@ nav a[aria-current="page"] {
 }
 
 .content-card p {
-    font-size: 0.96rem;
+    font-size: 1rem;
 }
 
 .radio-card {
@@ -492,7 +493,7 @@ nav a[aria-current="page"] {
 .gallery-item figcaption span {
     display: block;
     color: var(--texto-claro);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
 }
 
 .gallery-observation {
@@ -742,7 +743,6 @@ h4 {
 
 .history-roots-text {
     max-width: 70ch;
-    margin: 0 auto;
 }
 
 .history-roots-text .section-label {
@@ -763,7 +763,7 @@ h4 {
 
 .history-roots-note {
     max-width: 70ch;
-    margin: 30px auto 0;
+    margin: 30px 0 0;
     padding: 22px 26px;
     background-color: #f4f0df;
     border-left: 4px solid var(--amarelo);
@@ -784,20 +784,6 @@ h4 {
     text-align: left;
 }
 
-.history-roots-gallery > p {
-    max-width: 70ch;
-    margin: 0 auto 16px;
-}
-
-.history-roots-gallery .gallery-grid {
-    margin-top: 30px;
-}
-
-.history-construction-text {
-    max-width: 70ch;
-    margin: 65px auto 0;
-}
-
 .history-construction-text p:last-of-type {
     margin-bottom: 0;
 }
@@ -811,7 +797,7 @@ h4 {
 
 .history-gallery-section > p {
     max-width: 80ch;
-    margin: 0 auto 16px;
+    margin: 0 0 16px;
 }
 
 .history-gallery-section > .gallery-subtitle {
@@ -895,6 +881,317 @@ h4 {
 }
 
 
+/* 18B. CARDS "EXPLORE O SITE" (PÁGINA INICIAL) */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+    margin-top: 40px;
+}
+
+.explore-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px 26px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--amarelo);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.explore-card:hover {
+    transform: translateY(-5px);
+    border-top-color: var(--verde);
+    box-shadow: 0 12px 28px rgba(16, 75, 50, 0.14);
+}
+
+.explore-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background-color: var(--verde-escuro);
+    color: var(--amarelo);
+    transition: background-color 0.3s ease;
+}
+
+.explore-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.explore-card:hover .explore-icon {
+    background-color: var(--verde);
+}
+
+.explore-card h3 {
+    color: var(--verde-escuro);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.explore-card p {
+    flex: 1;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.explore-link {
+    color: var(--verde);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.explore-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+}
+
+.explore-link::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.explore-card:hover .explore-link::after {
+    transform: translateX(5px);
+}
+
+.explore-link:focus-visible {
+    outline: none;
+}
+
+.explore-card:focus-within {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+}
+
+
+/* 18C. TEXTO AO LADO DO VISUALIZADOR DE FOTOS */
+
+.story-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+    margin-top: 30px;
+}
+
+.story-split > * {
+    min-width: 0;
+}
+
+.story-split--topo {
+    margin-top: 65px;
+}
+
+.story-split-text p {
+    margin-bottom: 16px;
+}
+
+.story-split-text p:last-child {
+    margin-bottom: 0;
+}
+
+.story-split-text .section-label {
+    text-align: left;
+}
+
+
+/* 18D. VISUALIZADOR DE FOTOS (sem troca automática) */
+
+.viewer-track {
+    position: relative;
+    display: flex;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.viewer-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.viewer-slide figure {
+    margin: 0;
+}
+
+.viewer-slide img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background-color: #1d2a24;
+}
+
+.viewer-slide figcaption {
+    padding: 18px 22px 22px;
+}
+
+.viewer-slide figcaption strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--verde-escuro);
+    font-size: 1.05rem;
+}
+
+.viewer-slide figcaption span {
+    display: block;
+    color: var(--texto-claro);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.viewer-track:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+}
+
+/* Com JavaScript, os botões fazem o papel da barra de rolagem */
+.viewer--ativo .viewer-track {
+    scrollbar-width: none;
+}
+
+.viewer--ativo .viewer-track::-webkit-scrollbar {
+    display: none;
+}
+
+.viewer-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.viewer-btn {
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 2px solid var(--verde-escuro);
+    border-radius: 8px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.viewer-btn:last-of-type {
+    justify-self: end;
+}
+
+.viewer-btn:first-of-type {
+    justify-self: start;
+}
+
+.viewer-btn:hover:not([aria-disabled="true"]) {
+    background-color: var(--verde);
+    border-color: var(--verde);
+}
+
+.viewer-btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.viewer-count {
+    margin: 0;
+    color: var(--verde-escuro);
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.viewer-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    list-style: none;
+}
+
+.viewer-thumbs button {
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 6px;
+    background: none;
+    line-height: 0;
+    overflow: hidden;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.viewer-thumbs button:hover {
+    opacity: 1;
+}
+
+.viewer-thumbs button[aria-current="true"] {
+    border-color: var(--verde-escuro);
+    opacity: 1;
+}
+
+.viewer-thumbs img {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .story-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}
+
+@media (max-width: 420px) {
+    .viewer-btn {
+        padding: 10px 10px;
+        font-size: 0.92rem;
+    }
+
+    .viewer-slide figcaption {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .viewer-track {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* 18E. ESPAÇAMENTOS E LARGURA DE LEITURA */
+
+p + .gallery-grid {
+    margin-top: 24px;
+}
+
+.section .container > p:not(.section-intro):not(.gallery-observation) {
+    max-width: 80ch;
+}
+
+
 /* 19. ÍNDICE DA PÁGINA E ACESSIBILIDADE */
 
 .page-index {
@@ -907,12 +1204,16 @@ h4 {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    padding: 0;
     list-style: none;
+    white-space: normal;
 }
 
 .page-index a {
     display: inline-block;
+    max-width: 100%;
     padding: 6px 14px;
+    white-space: normal;
     background-color: var(--fundo);
     border: 1px solid var(--borda);
     border-radius: 999px;
