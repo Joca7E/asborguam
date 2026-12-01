@@ -899,6 +899,18 @@ h4 {
     line-height: 1.25;
 }
 
+/* Subtítulos dentro da biografia */
+.person-text h4 {
+    margin: 30px 0 12px;
+    color: var(--verde-escuro);
+    font-size: 1.2rem;
+    line-height: 1.35;
+}
+
+.person-text h4:first-of-type {
+    margin-top: 28px;
+}
+
 .person-aka {
     margin: -8px 0 14px;
     color: var(--texto-claro);
@@ -969,8 +981,8 @@ h4 {
         gap: 56px;
     }
 
-    .person,
-    .person:nth-of-type(even) {
+.person,
+.person:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
 }
