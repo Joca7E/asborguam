@@ -1673,3 +1673,46 @@ nav a:focus-visible {
         padding: 4px 16px 16px;
     }
 }
+
+
+/* 21. CULTURA: MEMÓRIAS E DATAS */
+
+.relato {
+    margin-top: 48px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--amarelo);
+    border-radius: 0 8px 8px 0;
+    background-color: var(--branco);
+}
+
+.relato h4 {
+    margin: 0 0 10px;
+    color: var(--verde-escuro);
+    font-size: 1.2rem;
+}
+
+.relato p {
+    max-width: 70ch;
+    margin-bottom: 12px;
+}
+
+.relato p:last-child {
+    margin-bottom: 0;
+}
+
+.datas {
+    max-width: 70ch;
+    list-style: none;
+    border-top: 1px solid var(--borda);
+}
+
+.datas li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.datas strong {
+    display: block;
+    color: var(--verde-escuro);
+    font-size: 1.05rem;
+}
