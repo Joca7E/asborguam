@@ -1716,3 +1716,154 @@ nav a:focus-visible {
     color: var(--verde-escuro);
     font-size: 1.05rem;
 }
+
+
+/* 22. GALERIA: FOTOS AMPLIÁVEIS E DOCUMENTOS */
+
+.fotos {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+}
+
+.fotos[style*="--cols:1"] {
+    max-width: 420px;
+}
+
+.foto-link {
+    display: block;
+    line-height: 0;
+    cursor: zoom-in;
+}
+
+.foto-link:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: -3px;
+}
+
+.fotos .gallery-item figcaption {
+    padding: 14px 18px 18px;
+}
+
+.docs-grupo-titulo {
+    margin: 46px 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--verde-escuro);
+    font-size: 1.2rem;
+}
+
+/* foto ampliada */
+html.lb-aberto {
+    overflow: hidden;
+}
+
+.lightbox {
+    inset: 0;
+    margin: auto;
+    width: min(1100px, 96vw);
+    max-height: 96vh;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background-color: var(--branco);
+    overflow: auto;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.82);
+}
+
+.lightbox-topo {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 14px 0;
+}
+
+.lightbox-fechar {
+    min-height: 48px;
+    padding: 10px 18px;
+    border: 2px solid var(--verde-escuro);
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: var(--verde-escuro);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lightbox-fechar:hover {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+}
+
+.lightbox figure {
+    margin: 12px 0 0;
+}
+
+.lightbox img {
+    display: block;
+    width: 100%;
+    max-height: 64vh;
+    object-fit: contain;
+    background-color: #1d2a24;
+}
+
+.lightbox figcaption {
+    padding: 16px 22px 4px;
+}
+
+.lightbox figcaption strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--verde-escuro);
+    font-size: 1.1rem;
+}
+
+.lightbox figcaption span {
+    display: block;
+    color: var(--texto-claro);
+}
+
+.lightbox .viewer-controls {
+    margin: 0;
+    padding: 14px 22px 22px;
+}
+
+.lightbox .viewer-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .fotos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .fotos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lightbox {
+        width: 100vw;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .lightbox img {
+        max-height: 52vh;
+    }
+
+    .lightbox .viewer-controls {
+        gap: 8px;
+        padding: 12px 14px 18px;
+    }
+
+    .lightbox .viewer-btn {
+        padding: 10px 8px;
+        font-size: 0.88rem;
+    }
+
+    .lightbox figcaption {
+        padding: 14px 16px 2px;
+    }
+}

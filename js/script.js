@@ -120,3 +120,77 @@ document.querySelectorAll("img").forEach((img) => {
         console.warn("Imagem não carregou:", img.getAttribute("src"));
     });
 });
+
+
+// Ampliação de fotos (Galeria): clicar em uma foto abre uma janela com a
+// imagem grande, a legenda e botões Anterior/Próxima.
+// Sem JavaScript, o link abre a imagem em tamanho original.
+const fotosAmpliaveis = document.querySelectorAll("a.foto-link");
+if (fotosAmpliaveis.length && typeof HTMLDialogElement === "function") {
+    const caixa = document.createElement("dialog");
+    caixa.className = "lightbox";
+    caixa.setAttribute("aria-label", "Foto ampliada");
+    caixa.innerHTML =
+        '<div class="lightbox-topo">' +
+            '<button type="button" class="lightbox-fechar">Fechar <span aria-hidden="true">&times;</span></button>' +
+        '</div>' +
+        '<figure><img alt="">' +
+            '<figcaption><strong></strong><span></span></figcaption></figure>' +
+        '<div class="viewer-controls">' +
+            '<button type="button" class="viewer-btn" data-dir="-1"><span aria-hidden="true">&larr;</span> Anterior</button>' +
+            '<p class="viewer-count" aria-live="polite"></p>' +
+            '<button type="button" class="viewer-btn" data-dir="1">Próxima <span aria-hidden="true">&rarr;</span></button>' +
+        '</div>';
+    document.body.appendChild(caixa);
+
+    const imagem = caixa.querySelector("img");
+    const titulo = caixa.querySelector("figcaption strong");
+    const texto = caixa.querySelector("figcaption span");
+    const contador = caixa.querySelector(".viewer-count");
+    const botaoAnterior = caixa.querySelector('[data-dir="-1"]');
+    const botaoProxima = caixa.querySelector('[data-dir="1"]');
+    let grupo = [];
+    let indice = 0;
+
+    function mostrar(i) {
+        indice = Math.max(0, Math.min(grupo.length - 1, i));
+        const link = grupo[indice];
+        const miniatura = link.querySelector("img");
+        const legenda = link.closest("figure").querySelector("figcaption");
+        imagem.src = link.getAttribute("href");
+        imagem.alt = miniatura.alt;
+        const forte = legenda.querySelector("strong");
+        const detalhe = legenda.querySelector("span");
+        titulo.textContent = forte ? forte.textContent : "";
+        texto.textContent = detalhe ? detalhe.textContent : "";
+        texto.hidden = !detalhe;
+        contador.textContent = "Foto " + (indice + 1) + " de " + grupo.length;
+        botaoAnterior.setAttribute("aria-disabled", String(indice === 0));
+        botaoProxima.setAttribute("aria-disabled", String(indice === grupo.length - 1));
+        caixa.setAttribute("aria-label", "Foto ampliada: " + titulo.textContent);
+    }
+
+    fotosAmpliaveis.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            grupo = Array.from(link.closest(".gallery-grid").querySelectorAll("a.foto-link"));
+            mostrar(grupo.indexOf(link));
+            document.documentElement.classList.add("lb-aberto");
+            caixa.showModal();
+        });
+    });
+
+    botaoAnterior.addEventListener("click", () => mostrar(indice - 1));
+    botaoProxima.addEventListener("click", () => mostrar(indice + 1));
+    caixa.querySelector(".lightbox-fechar").addEventListener("click", () => caixa.close());
+    caixa.addEventListener("click", (e) => { if (e.target === caixa) caixa.close(); });
+    caixa.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); mostrar(indice + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(indice - 1); }
+    });
+    caixa.addEventListener("close", () => {
+        document.documentElement.classList.remove("lb-aberto");
+        imagem.removeAttribute("src");
+    });
+}
